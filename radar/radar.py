@@ -28,6 +28,8 @@ VERSION = 1
 MIN_COVERAGE = 0.5      # por debajo, la ejecución se considera fallida
 STALE_DAYS = 7          # sin cotizar en una semana -> excluida
 HISTORY_KEEP = 400
+SPARK_WEEKS = 52        # gráfica pequeña de cada acción: un punto por semana
+FX = ("USD", "GBP", "CHF", "JPY", "HKD", "SEK", "DKK", "NOK", "CAD", "AUD", "INR", "KRW", "TWD", "BRL")
 
 MARKET_NAMES = {
     "US": "EE. UU.", "ES": "España", "DE": "Alemania", "FR": "Francia", "GB": "Reino Unido",
@@ -38,6 +40,15 @@ MARKET_NAMES = {
 
 def _r(x, nd=4):
     return None if x is None else round(float(x), nd)
+
+
+def spark(close: pd.Series) -> list[int]:
+    """Último año en 53 puntos: el cierre vigente hace 52, 51… 0 semanas, en milésimas del
+    último. Es solo para dibujar; no interviene en la nota ni en las etiquetas."""
+    close = close.dropna()
+    last = close.index[-1]
+    points = close.asof([last - timedelta(weeks=w) for w in range(SPARK_WEEKS, -1, -1)]).dropna()
+    return [round(1000 * float(v / close.iloc[-1])) for v in points]
 
 
 def analyse(source, universe: dict[str, str], cutoff: str, extra: tuple = (),
@@ -100,6 +111,7 @@ def analyse(source, universe: dict[str, str], cutoff: str, extra: tuple = (),
             "tech_score": tech,
             "fund_score": fund,
             "fund_coverage": _r(cov, 2),
+            "spark": spark(prices[t]["Close"]),
             "label": lab,
             "loss_making": f["loss_making"],
             "pe_suspect": f["pe_suspect"],
@@ -141,6 +153,50 @@ def analyse(source, universe: dict[str, str], cutoff: str, extra: tuple = (),
     }
 
 
+def _last_closes(prices: dict, tickers, cutoff: str) -> dict[str, tuple[str, float]]:
+    """{ticker: (fecha, cierre)} de la última sesión anterior al corte, si es reciente."""
+    cut, out = pd.Timestamp(cutoff), {}
+    for t in tickers:
+        if prices.get(t) is None:
+            continue
+        close = prices[t]["Close"].dropna()
+        close = close[close.index < cut]
+        if len(close) and close.index[-1] >= cut - timedelta(days=STALE_DAYS):
+            out[t] = (close.index[-1].strftime("%Y-%m-%d"), float(f"{close.iloc[-1]:.6g}"))
+    return out
+
+
+def exchange_rates(source, cutoff: str) -> dict[str, float]:
+    """Unidades de cada moneda por 1 €. Si falla, el informe sigue y la página solo compara
+    importes en la misma moneda."""
+    pairs = {f"EUR{c}=X": c for c in FX}
+    try:
+        last = _last_closes(source.prices(list(pairs)), pairs, cutoff)
+    except Exception as e:
+        log.warning("Cambios de moneda no disponibles: %s", e)
+        return {}
+    return {pairs[t]: rate for t, (_, rate) in last.items()}
+
+
+def write_prices(report: dict, prices: dict, universe: dict, rates: dict, out: Path) -> None:
+    """Último cierre de todas las acciones miradas, agrupadas por fecha, nombre y moneda de las
+    que han salido alguna vez en el radar y cambios de moneda. La página los usa para buscar y
+    valorar también las que hoy no salen."""
+    names: dict[str, list] = {}
+    for f in [*sorted((out / "history").glob("2*.json")), out / "precios.json"]:
+        try:
+            old = json.loads(f.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        names.update(old.get("acciones") or {x["ticker"]: [x["name"], x["currency"]] for x in old.get("ranking", [])})
+    names.update({x["ticker"]: [x["name"], x["currency"]] for x in report["ranking"]})
+    cutoff, by_date = report["cutoff"], {}
+    for t, (date, close) in _last_closes(prices, sorted(universe), cutoff).items():
+        by_date.setdefault(date, {})[t] = close
+    data = {"cutoff": cutoff, "precios": by_date, "cambio": rates, "acciones": names}
+    (out / "precios.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+
 def write_outputs(report: dict, out: Path, history_top: int = 30) -> None:
     out.mkdir(parents=True, exist_ok=True)
     hist = out / "history"
@@ -148,7 +204,7 @@ def write_outputs(report: dict, out: Path, history_top: int = 30) -> None:
     (out / "latest.json").write_text(json.dumps(report, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     day = report["cutoff"]
     slim = {k: v for k, v in report.items() if k not in ("ranking", "failed")}
-    slim["ranking"] = report["ranking"][:history_top]
+    slim["ranking"] = [{k: v for k, v in x.items() if k != "spark"} for x in report["ranking"][:history_top]]
     (hist / f"{day}.json").write_text(json.dumps(slim, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     idx_path = hist / "index.json"
     dates = json.loads(idx_path.read_text()) if idx_path.exists() else []
@@ -201,6 +257,10 @@ def main(argv=None) -> int:
                 log.info("Cartera %s: %s, %d rebalanceos", name, st["status"], len(st["rebalances"]))
         except Exception as e:
             log.exception("Cartera experimental no actualizada: %s", e)
+    try:  # tampoco afecta al informe
+        write_prices(report, prices, universe, exchange_rates(src, cutoff), Path(a.out))
+    except Exception as e:
+        log.exception("Precios no guardados: %s", e)
     for x in report["ranking"][:10]:
         log.info("#%d %-10s %5.1f  T%5.1f F%5s  %s", x["rank"], x["ticker"], x["score"],
                  x["tech_score"], x["fund_score"], x["label"])

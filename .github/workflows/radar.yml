@@ -2,9 +2,12 @@ name: Radar de Bolsa
 
 on:
   schedule:
-    # UTC. radar/guard.py deja correr la primera que llegue desde las 7:00 de Madrid
-    # (L-V) y descarta las demás si el informe del día ya existe. Las franjas extra son
-    # respaldo: GitHub puede retrasar las tareas programadas varias horas.
+    # UTC. radar/guard.py deja correr la primera que llegue en día laborable de Madrid y
+    # descarta las demás si el informe del día ya existe. La de las 23:17 cae a las 0:17
+    # (1:17 en verano), con todas las bolsas del día anterior ya cerradas. Las otras son
+    # respaldo: GitHub puede retrasar u omitir las tareas programadas.
+    - cron: "17 23 * * 0-4"
+    - cron: "47 1 * * 1-5"
     - cron: "30 5 * * 1-5"
     - cron: "30 6 * * 1-5"
     - cron: "30 7 * * 1-5"
@@ -25,6 +28,8 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}   # lo último: si dos franjas llegan juntas, la segunda ya ve el informe
 
       - name: ¿Toca ejecutar?
         id: guard
