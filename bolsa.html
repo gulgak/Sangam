@@ -204,8 +204,8 @@
   <div class="chips" id="labels"></div>
   <div class="filtros">
     <label>Mercado<select id="market"></select></label>
-    <label>Sector<select id="sector"></select></label>
     <label>Día<select id="day"></select></label>
+    <label>Sector<select id="sector"></select></label>
   </div>
 
   <div class="warnbox">⚠ El backtest de 10 años <b>no respalda</b> esta nota técnica (ver «¿Es fiable?» abajo). Úsala solo como lista de acciones en tendencia, no para decidir compras.</div>
@@ -537,8 +537,8 @@ function render() {
   function con(l) { return r.ranking.filter(function (x) { return x.label === l; }).length; }
   var labelItems = [['all', 'Todas']].concat(LABELS.map(function (l) { return [l[0], l[0] + ' (' + con(l[0]) + ')']; }));
   chips($('labels'), labelItems, state.label, function (v) { state.label = v; state.shown = 20; render(); });
-  opciones($('market'), 'Todos los mercados', r.ranking, 'market', function (k) { return (r.markets || {})[k] || k; }, state.market);
-  opciones($('sector'), 'Todos los sectores', r.ranking, 'sector', sector, state.sector);
+  opciones($('market'), 'Todos', r.ranking, 'market', function (k) { return (r.markets || {})[k] || k; }, state.market);
+  opciones($('sector'), 'Todos', r.ranking, 'sector', sector, state.sector);
   renderList();
   renderCambios();
 }

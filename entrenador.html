@@ -1098,7 +1098,7 @@ function toggleLang() {
 // ============================================
 // VOICE
 // ============================================
-if ('speechSynthesis' in window) {
+if (window.speechSynthesis) {
   speechSynthesis.getVoices();
   speechSynthesis.onvoiceschanged = () => {};
 }
@@ -1114,7 +1114,7 @@ function debug(msg) {
 
 function waitForVoices() {
   return new Promise(resolve => {
-    if (!('speechSynthesis' in window)) { resolve([]); return; }
+    if (!(window.speechSynthesis)) { resolve([]); return; }
     let voices = speechSynthesis.getVoices();
     if (voices.length > 0) { resolve(voices); return; }
     let attempts = 0;
@@ -1131,7 +1131,7 @@ function waitForVoices() {
 
 async function testVoice(event) {
   if (event) event.stopPropagation();
-  if (!('speechSynthesis' in window)) {
+  if (!(window.speechSynthesis)) {
     debug('❌ Tu navegador no soporta síntesis de voz');
     return;
   }
@@ -1180,7 +1180,7 @@ async function testMusic(event) {
 //   soft:  marca el ritmo; se calla mientras suena una explicación
 let voiceTurn = 0, busyUntil = 0, lastSaid = null;
 async function speak(text, opts={}) {
-  if (!voiceEnabled || !('speechSynthesis' in window) || !text) return;
+  if (!voiceEnabled || !(window.speechSynthesis) || !text) return;
   const now = Date.now();
   if (opts.soft && now < busyUntil) return;
   if (!opts.queue) stopSpeaking();
@@ -1207,7 +1207,7 @@ async function speak(text, opts={}) {
 
 function stopSpeaking() {
   voiceTurn++; busyUntil = 0;
-  try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch(e) {}
+  try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch(e) {}
 }
 
 function toggleVoice() {
