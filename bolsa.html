@@ -8,14 +8,14 @@
 <style>
   :root {
     --bg: #14110E; --panel: #1F1A14; --panel2: #2A231B; --line: rgba(232, 188, 94, 0.14);
-    --gold: #E8BC5E; --muted: #8A7D6A; --text: #F0E8DA; --green: #7FBF8E; --terra: #C9714F;
-    --blue: #7FA8E8; --violet: #B39DDB; --amber: #E0A458; --onGold: #14110E;
+    --gold: #E8BC5E; --muted: #988B79; --text: #F0E8DA; --green: #7FBF8E; --terra: #D69379;
+    --blue: #7FA8E8; --violet: #B39DDB; --amber: #E0A458; --onGold: #14110E; --linea: #3987e5; color-scheme: dark;
   }
   @media (prefers-color-scheme: light) {
     :root:not([data-theme="dark"]) {
       --bg: #F7F1E6; --panel: #FFFDF8; --panel2: #F1E8D8; --line: rgba(120, 90, 30, 0.16);
-      --gold: #9A6B12; --muted: #7A6C58; --text: #231C12; --green: #2F7A45; --terra: #A64B2A;
-      --blue: #2F5FA8; --violet: #6A4FA8; --amber: #9A5B0E; --onGold: #FFFDF8;
+      --gold: #8A6010; --muted: #736653; --text: #231C12; --green: #2A6D3E; --terra: #974426;
+      --blue: #2F5FA8; --violet: #6A4FA8; --amber: #87500C; --onGold: #FFFDF8; --linea: #2a78d6; color-scheme: light;
     }
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -26,56 +26,55 @@
   .num { font-variant-numeric: tabular-nums; }
 
   header { text-align: center; margin: 10px 0 18px; }
-  .eyebrow { font-size: 10px; text-transform: uppercase; letter-spacing: 3px; color: var(--muted); }
+  .eyebrow { font-size: 12px; text-transform: uppercase; letter-spacing: 2px; color: var(--muted); }
   h1 { font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 32px; margin: 4px 0 6px; }
   h1 em { font-style: italic; color: var(--violet); }
   .meta { font-size: 12px; color: var(--muted); }
 
   .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
-  .stat { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px 8px; text-align: center; }
+  .stat { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px 1px; text-align: center; }
   .stat b { display: block; font-size: 18px; }
-  .stat span { font-size: 10.5px; color: var(--muted); }
+  .stat span { display: block; font-size: 12px; line-height: 1.25; color: var(--muted); }
 
   .chips { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 8px; scrollbar-width: none; }
   .chips::-webkit-scrollbar { display: none; }
   .chip { flex: none; border: 1px solid var(--line); background: var(--panel); color: var(--muted);
-          border-radius: 999px; padding: 7px 12px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+          border-radius: 999px; min-height: 44px; padding: 7px 14px; font-size: 13px; font-weight: 600; cursor: pointer; }
   .chip.on { background: var(--gold); color: var(--onGold); border-color: var(--gold); }
-  .row { display: flex; gap: 8px; align-items: center; margin: 4px 0 12px; }
-  .row label { font-size: 12px; color: var(--muted); }
-  select { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 10px; padding: 7px 10px; font-size: 13px; }
 
   .card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 14px; margin-bottom: 12px; }
   .top { display: flex; gap: 12px; align-items: flex-start; }
-  .rank { font-size: 12px; color: var(--muted); font-weight: 700; min-width: 22px; padding-top: 2px; }
   .who { flex: 1; min-width: 0; }
   .tk { font-weight: 800; font-size: 16px; letter-spacing: .3px; }
   .nm { color: var(--muted); font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .score { width: 52px; height: 52px; border-radius: 50%; flex: none; display: grid; place-items: center;
            font-weight: 800; font-size: 17px; border: 3px solid var(--line); }
-  .pill { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; margin-top: 6px; }
+  .pill { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; margin-top: 6px; }
   .l-sost { background: color-mix(in srgb, var(--green) 20%, transparent); color: var(--green); }
   .l-obs { background: color-mix(in srgb, var(--blue) 20%, transparent); color: var(--blue); }
   .l-sin { background: color-mix(in srgb, var(--amber) 22%, transparent); color: var(--amber); }
   .l-sob { background: color-mix(in srgb, var(--terra) 22%, transparent); color: var(--terra); }
-  .mk { font-size: 11px; color: var(--muted); margin-left: 6px; font-weight: 600; }
+  .mk { font-size: 12px; color: var(--muted); font-weight: 600; }
   .sum { margin: 10px 0; font-size: 13px; }
   .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
-  .kv { background: var(--panel2); border-radius: 10px; padding: 7px 8px; min-width: 0; }
-  .kv span { display: block; font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .kv { background: var(--panel2); border-radius: 10px; padding: 7px 6px; min-width: 0; }
+  .kv span { display: block; font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .kv b { font-size: 13.5px; }
+  .kv .warn { display: inline; font-size: inherit; }
   .warn { color: var(--amber); cursor: help; }
   .pos { color: var(--green); } .neg { color: var(--terra); }
-  .bars { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 8px; align-items: center; margin-top: 10px; font-size: 11.5px; color: var(--muted); }
+  .bars { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 8px; align-items: center; margin-top: 10px; font-size: 12px; color: var(--muted); }
   .bar { height: 6px; background: var(--panel2); border-radius: 3px; overflow: hidden; }
   .bar i { display: block; height: 100%; border-radius: 3px; }
   details { margin-top: 10px; }
-  summary { cursor: pointer; font-size: 12.5px; color: var(--gold); font-weight: 600; }
+  summary { cursor: pointer; font-size: 13px; color: var(--gold); font-weight: 600; }
+  .card details { margin-top: 2px; }
+  .card summary { padding: 12px 0; }
   ul.sig { margin: 8px 0 0; padding-left: 18px; font-size: 12.5px; }
   ul.sig li { margin: 2px 0; }
-  .more { width: 100%; border: 1px solid var(--line); background: var(--panel); color: var(--text); border-radius: 12px; padding: 12px; font-weight: 700; cursor: pointer; }
+  .more { width: 100%; min-height: 44px; border: 1px solid var(--line); background: var(--panel); color: var(--text); border-radius: 12px; padding: 12px; font-weight: 700; cursor: pointer; }
   .box { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 14px; margin-top: 16px; font-size: 12.5px; color: var(--muted); }
-  .box h3 { font-size: 11px; text-transform: uppercase; letter-spacing: 2px; margin: 0 0 8px; color: var(--muted); }
+  .box h3 { font-size: 12px; text-transform: uppercase; letter-spacing: 1.5px; margin: 0 0 8px; color: var(--muted); }
   .box p { margin: 6px 0; }
   .box b { color: var(--text); }
   .empty { text-align: center; color: var(--muted); padding: 40px 10px; }
@@ -86,7 +85,7 @@
   .bt .verdict { font-size: 15px; font-weight: 800; margin: 4px 0 8px; }
   .warnbox { background: color-mix(in srgb, var(--amber) 14%, var(--panel)); border: 1px solid color-mix(in srgb, var(--amber) 40%, transparent);
     border-radius: 12px; padding: 10px 12px; font-size: 12.5px; margin: 0 0 12px; }
-  .exp { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .4px; color: var(--amber);
+  .exp { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: .4px; color: var(--amber);
     border: 1px solid var(--amber); border-radius: 6px; padding: 3px 7px; margin: 0 0 10px; }
   .pp-list { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; }
   .pp-list span { font-size: 12px; background: var(--panel2); border-radius: 8px; padding: 3px 8px; font-variant-numeric: tabular-nums; }
@@ -94,7 +93,7 @@
   .bt .verdict.bad { color: var(--terra); } .bt .verdict.mid { color: var(--amber); } .bt .verdict.good { color: var(--green); }
   .bt table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin: 8px 0; }
   .bt th, .bt td { text-align: left; padding: 6px 4px; border-bottom: 1px solid var(--line); vertical-align: top; }
-  .bt th { font-size: 10.5px; text-transform: uppercase; letter-spacing: .5px; color: var(--muted); font-weight: 700; }
+  .bt th { font-size: 12px; color: var(--muted); font-weight: 700; }
   .bt td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .bt .seg2 { display: flex; gap: 6px; margin: 8px 0; }
   .bt .legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; color: var(--muted); margin: 6px 0; }
@@ -104,10 +103,83 @@
   .bt .tip { position: absolute; pointer-events: none; background: var(--panel2); border: 1px solid var(--line); border-radius: 8px;
              padding: 6px 8px; font-size: 12px; color: var(--text); white-space: nowrap; display: none; }
   .bt .tip b { font-variant-numeric: tabular-nums; }
-  @media (max-width: 420px) {
-    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
+  @media (max-width: 390px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+  /* ===== Vistas, cambios, gráfica pequeña, favoritas y compras ===== */
+  [hidden] { display: none !important; }
+  button, select, input { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .vistas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 4px; margin-bottom: 14px; }
+  .vistas button { min-height: 44px; border: 0; border-radius: 10px; background: none; color: var(--muted); font-size: 13.5px; font-weight: 700; padding: 4px; cursor: pointer; }
+  .vistas button.on { background: var(--gold); color: var(--onGold); }
+  input[type="search"], input[type="text"], input[type="date"], select { width: 100%; min-height: 44px; min-width: 0; background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; font-size: 16px; }
+  .card input, .card select { background: var(--panel2); }
+  ::placeholder { color: var(--muted); opacity: 1; }
+  #q { margin-bottom: 8px; scroll-margin-top: 12px; }
+  .filtros { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin: 2px 0 14px; }
+  @media (max-width: 520px) { .filtros label:last-child { grid-column: 1 / -1; } }
+  .filtros label { font-size: 12px; color: var(--muted); min-width: 0; }
+  .filtros select { display: block; margin-top: 3px; font-size: 14px; }
+  .count { margin: 0 0 8px; color: var(--muted); font-size: 13px; }
+  .count:empty { display: none; }
+  .link { background: none; border: 0; color: var(--gold); font-weight: 700; font-size: 13px; min-height: 44px; padding: 0 4px; cursor: pointer; }
+  .link.neg { color: var(--terra); }
+
+  .box.cambios { margin: 0 0 14px; }
+  .cambios summary { list-style: none; color: var(--text); font-weight: 400; font-size: 13px; position: relative; padding-right: 26px; }
+  .cambios summary::-webkit-details-marker { display: none; }
+  .cambios summary::after { content: '▾'; position: absolute; right: 2px; top: 0; color: var(--gold); font-size: 18px; line-height: 1; }
+  .cambios[open] summary::after { content: '▴'; }
+  .cambios summary b { display: block; font-size: 14px; }
+  .cambios summary span { color: var(--muted); }
+  .cambios .nombres { margin: 4px 0 0; color: var(--text); }
+  .cambios h4 { margin: 14px 0 6px; font-size: 13px; color: var(--text); }
+  .cambios ul { margin: 0; padding-left: 18px; font-size: 13px; }
+  .cambios li { margin: 4px 0; }
+  .tks { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tkb { min-height: 44px; max-width: 100%; border: 1px solid var(--line); border-radius: 10px; background: var(--panel2); color: var(--text); font-size: 13px; font-weight: 700; padding: 4px 10px; text-align: left; cursor: pointer; display: inline-flex; flex-wrap: wrap; align-items: center; column-gap: 6px; }
+  .tkb small { font-size: 12px; font-weight: 400; color: var(--muted); }
+  .tkb.off { cursor: default; background: none; }
+
+  .kv span { white-space: normal; overflow: visible; line-height: 1.3; }   /* con la letra del móvil más grande, baja de línea */
+  .kv { display: flex; flex-direction: column; justify-content: space-between; }
+  .star { flex: none; width: 44px; height: 44px; margin: 4px -8px 0 -6px; border: 0; background: none; color: var(--muted); font-size: 24px; line-height: 1; cursor: pointer; }
+  .star.on { color: var(--gold); }
+  .px { margin-top: 10px; font-size: 12.5px; color: var(--muted); }
+  .px b { font-size: 16px; color: var(--text); }
+  .spk { margin: 6px 0 2px; touch-action: pan-y; cursor: crosshair; }
+  .spk-p { position: relative; height: 52px; margin-right: 5px; border-bottom: 1px solid var(--line); }
+  .spk svg { width: 100%; height: 100%; display: block; overflow: visible; }
+  .spk path { fill: none; stroke: var(--linea); stroke-width: 2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  .spk-d { position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--linea); border: 2px solid var(--panel); }
+  .spk-l { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--muted); }
+  .spk-c { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .spk-c b { color: var(--text); font-weight: 600; }
+  .facil dl { margin: 8px 0 0; font-size: 13.5px; }
+  .facil dt { font-weight: 700; margin-top: 10px; }
+  .facil dd { margin: 2px 0 0; }
+  .facil .fin, .nota { font-size: 12.5px; color: var(--muted); margin: 12px 0 0; }
+  .nov { margin: 10px 0 0; font-size: 13px; background: var(--panel2); border-radius: 10px; padding: 8px 10px; }
+
+  form h2 { margin: 0 0 10px; font-size: 17px; }
+  form label { display: block; font-size: 12.5px; color: var(--muted); margin: 10px 0 3px; }
+  form .tks { margin-top: 6px; }
+  .dos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 10px; }
+  .err { color: var(--terra); font-weight: 700; margin: 8px 0 0; }
+  .err:empty { display: none; }
+  .bts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+  .bts .more { flex: 1; }
+  .bts.links { gap: 4px 16px; margin: 0 0 -8px -4px; }
+  .card > details:last-child { margin-bottom: -8px; }
+  .more.main { background: var(--gold); color: var(--onGold); border-color: var(--gold); }
+  #v-compras > .more.main { margin-bottom: 12px; }
+  .gan { text-align: right; flex: none; }
+  .gan b { display: block; font-size: 17px; }
+  .gan span { font-size: 12.5px; }
+  .tot { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 8px; }
+  .tot + .tot, .nota + .tot { border-top: 1px solid var(--line); margin-top: 10px; padding-top: 10px; }
+  .tot span { display: block; font-size: 12px; color: var(--muted); }
+  .toast { position: fixed; left: 16px; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); max-width: 480px; margin: 0 auto; background: var(--text); color: var(--bg); border-radius: 12px; padding: 12px 14px; font-size: 14px; z-index: 5; }
 </style>
 </head>
 <body>
@@ -116,15 +188,28 @@
     <div class="eyebrow">Radar diario · bolsa mundial</div>
     <h1>Bol<em>sa</em></h1>
     <div class="meta" id="meta">Cargando…</div>
-    <div class="warnbox" id="stale" hidden></div>
+    <div class="warnbox" id="stale" role="status" hidden></div>
   </header>
 
+  <div class="vistas" id="vistas">
+    <button data-do="vista" data-v="radar" class="on" aria-pressed="true">Radar</button>
+    <button data-do="vista" data-v="fav" aria-pressed="false">Favoritas <span id="nfav"></span></button>
+    <button data-do="vista" data-v="compras" aria-pressed="false">Mis compras <span id="ncom"></span></button>
+  </div>
+
+  <section id="v-radar">
   <div class="stats" id="stats"></div>
+  <details class="box cambios" id="cambios" hidden><summary id="cambios-t"></summary><div id="cambios-c"></div></details>
+  <input type="search" id="q" placeholder="Buscar por nombre o siglas" aria-label="Buscar por nombre o siglas" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
   <div class="chips" id="labels"></div>
-  <div class="chips" id="markets"></div>
-  <div class="row"><label for="day">Día</label><select id="day"></select></div>
+  <div class="filtros">
+    <label>Mercado<select id="market"></select></label>
+    <label>Sector<select id="sector"></select></label>
+    <label>Día<select id="day"></select></label>
+  </div>
 
   <div class="warnbox">⚠ El backtest de 10 años <b>no respalda</b> esta nota técnica (ver «¿Es fiable?» abajo). Úsala solo como lista de acciones en tendencia, no para decidir compras.</div>
+  <p class="count" id="count" aria-live="polite"></p>
   <div id="list"></div>
   <button class="more" id="more" hidden>Ver 20 más</button>
 
@@ -155,68 +240,240 @@
     <p><b>Fundamental (50 %):</b> PER forward frente al actual, PEG, PER frente a su sector, <b>respaldo de la subida</b> (qué parte de la subida de 12 meses se explica por el crecimiento del beneficio y no por la expansión del PER), ROE, deuda, ingresos y precio objetivo de analistas.</p>
     <p><b>Controles de calidad:</b> el PER de Yahoo se contrasta con precio / BPA de los 4 últimos trimestres; si difieren más de un 15 % se marca ⚠, no puntúa y la acción no puede etiquetarse como «Subida sostenible». Crecimientos del BPA superiores a +150 % se tratan como atípicos (efecto base) y se limitan a +150 %.</p>
     <p><b>Etiquetas:</b> «Subida sostenible» = tendencia fuerte con beneficio creciente detrás. «Momentum sin respaldo» = sube sobre todo el PER o hay pérdidas. «Sobrecomprada» = RSI &gt; 75 o &gt;25 % sobre su media de 50.</p>
+    <p><b>Gráfica pequeña:</b> el último año, con dividendos y splits ya ajustados. Un punto por semana; si el informe no los trae, solo los de hace 12, 6, 3 y 1 meses. Toca la gráfica para ver cada precio.</p>
+    <p><b>Qué ha cambiado:</b> compara las 30 primeras con las del informe anterior.</p>
     <p>Fuentes: Jegadeesh &amp; Titman (1993); George &amp; Hwang (2004); Wilder (1978); Lynch (1989). Datos: Yahoo Finance (gratuitos, pueden tener huecos).</p>
   </div>
+  </section>
+  <section id="v-fav" hidden></section>
+  <section id="v-compras" hidden></section>
+
   <div class="box">
     <h3>Aviso</h3>
-    <p>Herramienta de cribado automático con fines informativos. <b>No es asesoramiento financiero</b> ni una recomendación de compra o venta. Rentabilidades pasadas no garantizan resultados futuros. Verifica los datos antes de invertir.</p>
+    <p>Herramienta de cribado automático con fines informativos. El informe se genera de madrugada, de lunes a viernes, con el último cierre de cada bolsa. <b>No es asesoramiento financiero</b> ni una recomendación de compra o venta. Rentabilidades pasadas no garantizan resultados futuros. Verifica los datos antes de invertir.</p>
   </div>
 </div>
+<div class="toast" id="toast" role="status" hidden></div>
 
 <script>
 var BASE = 'data/radar/';
 var LABELS = [
-  ['Subida sostenible', 'l-sost'], ['En observación', 'l-obs'],
-  ['Momentum sin respaldo', 'l-sin'], ['Sobrecomprada', 'l-sob']
+  ['Subida sostenible', 'l-sost', 'Sube con fuerza y con beneficios detrás. No quiere decir que vaya a seguir subiendo.'],
+  ['En observación', 'l-obs', 'Está en tendencia, pero le falta algo para ser «sostenible» o faltan datos de sus cuentas.'],
+  ['Momentum sin respaldo', 'l-sin', 'Sube más por lo que se espera de ella que por lo que gana.'],
+  ['Sobrecomprada', 'l-sob', 'Ha subido muy deprisa en poco tiempo o está muy por encima de su precio medio reciente.']
 ];
-var state = { report: null, label: 'all', market: 'all', shown: 20 };
+var SECTORES = { 'Healthcare': 'Salud', 'Industrials': 'Industria', 'Financial Services': 'Finanzas', 'Technology': 'Tecnología',
+  'Consumer Cyclical': 'Consumo no básico', 'Communication Services': 'Comunicación', 'Real Estate': 'Inmobiliario', 'Utilities': 'Luz, agua y gas',
+  'Consumer Defensive': 'Consumo básico', 'Basic Materials': 'Materiales', 'Energy': 'Energía', 'Desconocido': 'Sin clasificar' };
+// Moneda en que cotiza cada bolsa, según el final de las siglas. Londres va en peniques (GBp).
+var MONEDAS = { L: 'GBp', T: 'JPY', HK: 'HKD', DE: 'EUR', PA: 'EUR', MC: 'EUR', AS: 'EUR', MI: 'EUR', HE: 'EUR', BR: 'EUR', LS: 'EUR',
+  SW: 'CHF', ST: 'SEK', CO: 'DKK', OL: 'NOK', TO: 'CAD', AX: 'AUD', NS: 'INR', KS: 'KRW', TW: 'TWD', SA: 'BRL' };
+// hoy = último informe; report = el día elegido; prev = el informe anterior a ese día
+var state = { hoy: null, report: null, prev: null, fechas: [], por: {}, filas: {}, precios: {}, nom: {}, cambio: {}, vista: 'radar',
+  label: 'all', market: 'all', sector: 'all', q: '', shown: 20 };
 var fmtN = new Intl.NumberFormat('es-ES', { maximumFractionDigits: 1, minimumFractionDigits: 1 });
 var fmtP = new Intl.NumberFormat('es-ES', { style: 'percent', maximumFractionDigits: 0, signDisplay: 'exceptZero' });
+var fmtP1 = new Intl.NumberFormat('es-ES', { style: 'percent', maximumFractionDigits: 1, minimumFractionDigits: 1, signDisplay: 'exceptZero' });
 var fmtS = new Intl.NumberFormat('es-ES', { style: 'percent', maximumFractionDigits: 0 });
 var fmtD = new Intl.DateTimeFormat('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
 
+function $(id) { return document.getElementById(id); }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 function n(v) { return v == null ? '—' : fmtN.format(v); }
-function p(v) { return v == null ? '—' : fmtP.format(v); }
+function p(v) { return v == null ? '—' : fmtP.format(v).replace('-', '−'); }
+function p1(v) { return v == null ? '—' : fmtP1.format(v).replace('-', '−'); }
 function share(v) { return v == null ? '—' : fmtS.format(v); }
 function sp(v) { return v == null ? '' : (v > 0 ? 'pos' : v < 0 ? 'neg' : ''); }
 function day(s) { return s ? fmtD.format(new Date(s + 'T12:00:00')) : '—'; }
-function labelClass(l) { for (var i = 0; i < LABELS.length; i++) if (LABELS[i][0] === l) return LABELS[i][1]; return 'l-obs'; }
+function dia(s) {   // «24 dic», con el año solo si no es el actual
+  if (!s) return '—';
+  var d = new Date(s + 'T12:00:00'), o = { day: 'numeric', month: 'short' };
+  if (d.getFullYear() !== new Date().getFullYear()) o.year = 'numeric';
+  return d.toLocaleDateString('es-ES', o);
+}
+function num(v, dec) { return v.toLocaleString('es-ES', { minimumFractionDigits: dec, maximumFractionDigits: dec }); }
+function dinero(v, cur, signo) {
+  var a = Math.abs(v), dec = cur === 'JPY' || cur === 'KRW' ? 0 : a > 0 && a < 1 && !signo ? 4 : 2;
+  return (v < 0 ? '−' : signo && v > 0 ? '+' : '') + num(a, dec) + ' ' + (cur || '');
+}
+function precio(v, cur) {
+  if (v == null) return '—';
+  return cur === 'GBp' ? num(v, v < 1000 ? 1 : 0) + ' peniques (' + num(v / 100, 2) + ' GBP)' : dinero(v, cur);
+}
+function norm(s) { return String(s == null ? '' : s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
+function sector(s) { return SECTORES[s] || s || 'Sin clasificar'; }
+function labelInfo(l) { for (var i = 0; i < LABELS.length; i++) if (LABELS[i][0] === l) return LABELS[i]; return LABELS[1]; }
 function scoreColor(s) { return s >= 75 ? 'var(--green)' : s >= 60 ? 'var(--gold)' : s >= 45 ? 'var(--amber)' : 'var(--terra)'; }
+function porTicker(filas) { var m = Object.create(null); filas.forEach(function (x) { m[x.ticker] = x; }); return m; }
+function corto(s) {   // el nombre sin la forma jurídica: «Fox Corporation» → «Fox»
+  var a, b = String(s || '');
+  do { a = b; b = a.replace(/[\s,]+(\(publ\)|Inc|Incorporated|Corp|Corporation|Company|Co|plc|Limited|Ltd|S\.?A\.?U?|S\.?p\.?A|SE|AG|N\.?V|ASA|AB|A\/S|Oyj|Holdings?|Group|KGaA|SCA|S\.C\.A)\.?$/i, ''); } while (b !== a);
+  return b || s;
+}
+
+// ---- Lo que se guarda en este móvil ----
+function leer(k, def) { try { return JSON.parse(localStorage.getItem(k)) || def; } catch (e) { return def; } }
+function guardar(k, v) {
+  try { localStorage.setItem(k, JSON.stringify(v)); return true; }
+  catch (e) { aviso('No se ha podido guardar: el móvil no deja o no queda espacio.'); return false; }
+}
+var FAV = leer('bolsa_fav', {}), COM = leer('bolsa_compras', []);
+if (typeof FAV !== 'object' || Array.isArray(FAV)) FAV = {};
+if (!Array.isArray(COM)) COM = [];
+var avisoT;
+function aviso(txt) {
+  var el = $('toast');
+  el.textContent = txt; el.hidden = false;
+  clearTimeout(avisoT); avisoT = setTimeout(function () { el.hidden = true; }, 4500);
+}
 
 function load(file) {
   return fetch(BASE + file + '?t=' + Date.now(), { cache: 'no-store' }).then(function (r) {
     if (!r.ok) throw new Error(r.status);
     return r.json();
+  }).then(function (d) {
+    (d.ranking || []).forEach(function (x) { x.currency = x.currency || moneda(x.ticker); });   // Yahoo a veces no la da
+    return d;
   });
 }
 
 function chips(el, items, current, onPick) {
   el.innerHTML = items.map(function (it) {
-    return '<button class="chip' + (it[0] === current ? ' on' : '') + '" data-v="' + esc(it[0]) + '">' + esc(it[1]) + '</button>';
+    return '<button class="chip' + (it[0] === current ? ' on' : '') + '" aria-pressed="' + (it[0] === current) + '" data-v="' + esc(it[0]) + '">' + esc(it[1]) + '</button>';
   }).join('');
   el.querySelectorAll('.chip').forEach(function (b) { b.onclick = function () { onPick(b.getAttribute('data-v')); }; });
 }
 
-function filtered() {
-  return state.report.ranking.filter(function (x) {
-    return (state.label === 'all' || x.label === state.label) && (state.market === 'all' || x.market === state.market);
+// ===================== GRÁFICA PEQUEÑA =====================
+// Último año: [posición de 0 a 1, precio, cuándo]. Un punto por semana; si el informe no los trae,
+// los cinco que se deducen de las rentabilidades a 12, 6, 3 y 1 meses.
+function puntos(x) {
+  var P = [];
+  if (x.spark && x.spark.length > 1) {
+    x.spark.forEach(function (v, i) {
+      var w = x.spark.length - 1 - i;
+      P.push([1 - w / 52, x.price * v / 1000, !w ? 'último cierre' : w === 1 ? 'hace 1 semana' : w === 52 ? 'hace 12 meses' : 'hace ' + w + ' semanas']);
+    });
+    return P;
+  }
+  [['ret_12m', 0, '12 meses'], ['ret_6m', 0.5, '6 meses'], ['ret_3m', 0.75, '3 meses'], ['ret_1m', 0.9167, '1 mes']].forEach(function (k) {
+    if (x[k[0]] != null) P.push([k[1], x.price / (1 + x[k[0]]), 'hace ' + k[2]]);
   });
+  P.push([1, x.price, 'último cierre']);
+  return P;
+}
+function pie(q, cur) { return esc(q[2]) + ' · <b>' + esc(precio(q[1], cur)) + '</b>'; }
+function escala(P) {
+  var v = P.map(function (q) { return q[1]; }), lo = Math.min.apply(null, v), hi = Math.max.apply(null, v);
+  return function (a) { return hi === lo ? 50 : 8 + 84 * (1 - (a - lo) / (hi - lo)); };   // % desde arriba
+}
+function grafica(x) {
+  var P = puntos(x), y = escala(P), fin = P[P.length - 1];
+  if (P.length < 2) return '';
+  return '<div class="spk num" data-t="' + esc(x.ticker) + '">' +
+    '<div class="spk-p" role="img" aria-label="' + esc('Precio en el último año: ' + P[0][2] + ', ' + precio(P[0][1], x.currency) + '; ahora, ' + precio(x.price, x.currency)) + '">' +
+    '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="' +
+    P.map(function (q, i) { return (i ? 'L' : 'M') + (q[0] * 100).toFixed(1) + ',' + y(q[1]).toFixed(1); }).join('') + '"/></svg>' +
+    '<i class="spk-l" hidden></i><i class="spk-d" style="left:100%;top:' + y(fin[1]).toFixed(1) + '%"></i></div>' +
+    '<div class="spk-c"><span>' + pie(P[0], x.currency) + '</span><span>' + esc(fin[2]) + '</span></div></div>';
+}
+function tocaGrafica(e) {
+  var el = e.target.closest && e.target.closest('.spk');
+  if (!el || (e.type === 'pointerleave' && (e.target !== el || e.pointerType === 'touch'))) return;
+  var x = (state.vista === 'radar' ? state.filas : state.por)[el.getAttribute('data-t')];
+  if (!x) return;
+  var P = puntos(x), y = escala(P), caja = el.querySelector('.spk-p').getBoundingClientRect(), k = (e.clientX - caja.left) / caja.width;
+  var q = e.type === 'pointerleave' ? null : P.reduce(function (a, b) { return Math.abs(b[0] - k) < Math.abs(a[0] - k) ? b : a; });
+  var m = q || P[P.length - 1], linea = el.querySelector('.spk-l'), punto = el.querySelector('.spk-d');
+  linea.hidden = !q; linea.style.left = m[0] * 100 + '%';
+  punto.style.left = m[0] * 100 + '%'; punto.style.top = y(m[1]) + '%';
+  el.querySelector('.spk-c span').innerHTML = pie(q || P[0], x.currency);
+}
+document.addEventListener('pointermove', tocaGrafica);
+document.addEventListener('pointerdown', tocaGrafica);
+document.addEventListener('pointerleave', tocaGrafica, true);
+
+// ===================== EXPLÍCAMELO FÁCIL =====================
+// Frases fijas según los números de cada acción. No opina ni recomienda.
+function facil(x) {
+  var R = [], cur = x.currency === 'GBp' ? 'GBP' : (x.currency || 'unidades');
+  function pc(v) { return fmtS.format(Math.abs(v)); }
+  var t = '';
+  if (x.ret_12m != null) {
+    t = x.ret_12m >= 0
+      ? 'En un año ha subido un ' + pc(x.ret_12m) + ': 100 ' + cur + ' de entonces serían hoy unos ' + Math.round(100 * (1 + x.ret_12m)) + ', con dividendos.'
+      : 'Vale un ' + pc(x.ret_12m) + ' menos que hace un año.';
+  }
+  if (x.ret_3m != null) t += (x.ret_12m < 0 ? ' Pero en' : ' En') + ' los tres últimos meses ha subido un ' + pc(x.ret_3m) + '.';
+  if (x.dist_52w_high != null) t += x.dist_52w_high > -0.005 ? ' Está en su precio más alto del año.' : ' Está un ' + pc(x.dist_52w_high) + ' por debajo de su precio más alto del año.';
+  if (x.rs_6m != null) t += ' En seis meses lo ha hecho ' + (x.rs_6m > 0 ? 'mejor' : 'peor') + ' que el índice de su bolsa.';
+  R.push(['¿Qué ha hecho?', t.trim()]);
+
+  if (x.loss_making) t = 'No: la empresa pierde dinero. La subida se apoya en lo que se espera de ella.';
+  else if (x.eps_growth == null) t = 'No se sabe: faltan datos de sus beneficios.';
+  else if (x.ret_12m == null) t = 'No se sabe: cotiza desde hace menos de un año.';
+  else if (x.ret_12m <= 0) t = 'En un año no ha subido, así que no hay subida que explicar. Su beneficio por acción ' + (x.eps_growth >= 0 ? 'crece un ' : 'baja un ') + pc(x.eps_growth) + '.';
+  else if (x.backing == null) t = 'No: su beneficio por acción se ha hundido (' + p(x.eps_growth) + ').';
+  else if (x.backing >= 0.995) t = 'Sí: según Yahoo, su beneficio por acción crece un ' + pc(x.eps_growth) + ', más que el precio.';
+  else if (x.backing >= 0.5) t = 'En buena parte: según Yahoo, su beneficio por acción crece un ' + pc(x.eps_growth) + ', y eso explica alrededor del ' + pc(x.backing) + ' de la subida. El resto es que se paga más por cada euro que gana.';
+  else if (x.backing > 0) t = 'Solo en parte: según Yahoo, su beneficio por acción crece un ' + pc(x.eps_growth) + ', y eso explica alrededor del ' + pc(x.backing) + ' de la subida. El resto es que se paga más por cada euro que gana.';
+  else t = 'No: según Yahoo, su beneficio por acción ' + (x.eps_growth < 0 ? 'baja un ' + pc(x.eps_growth) : 'no crece') + ', y aun así ha subido. Lo que ha crecido es lo que se paga por cada euro que gana.';
+  if (x.eps_atypical) t += ' Ojo: el dato original del beneficio es ' + p(x.eps_growth_raw) + ', casi siempre porque partía de muy poco. El radar lo recorta.';
+  R.push(['¿La subida tiene beneficios detrás?', t]);
+
+  var pe = x.pe_trailing, med = x.pe_sector_median;
+  if (x.loss_making) t = 'No se puede medir con el PER, porque no tiene beneficios.';
+  else if (x.pe_suspect) t = 'El dato no es de fiar: Yahoo da un PER de ' + n(pe) + ' y con sus cuentas salen ' + n(x.pe_check) + '. El radar no lo tiene en cuenta.';
+  else if (!pe) t = 'No hay datos de su PER.';
+  else {
+    t = 'Se pagan ' + n(pe) + ' por cada 1 que gana al año (eso es el PER).';
+    if (med) {
+      var k = pe / med;
+      t += ' Lo normal en su grupo del radar es ' + n(med) + ': sale ' + (k < 0.8 ? 'bastante más barata' : k < 0.97 ? 'algo más barata' : k <= 1.03 ? 'más o menos igual' : k < 1.3 ? 'algo más cara' : k < 2 ? 'bastante más cara' : 'más del doble de cara') + '.';
+    }
+    if (x.pe_forward > 0 && x.pe_forward < 0.97 * pe) t += ' Los analistas esperan que gane más; con ese beneficio serían ' + n(x.pe_forward) + '.';
+    else if (x.pe_forward > 1.03 * pe) t += ' Los analistas esperan que gane menos; con ese beneficio serían ' + n(x.pe_forward) + '.';
+  }
+  R.push(['¿Está cara o barata?', t]);
+
+  if (x.rsi != null) {
+    t = 'RSI ' + Math.round(x.rsi) + ' de 100. ' + (x.rsi > 75 ? 'Ha subido muy deprisa en las últimas semanas.' : x.rsi > 70 ? 'Sube deprisa; por encima de 75 el radar la marca como sobrecomprada.' :
+      x.rsi >= 50 ? 'Es un ritmo normal para una subida: entre 50 y 70.' : 'Ha perdido fuerza en las últimas semanas.');
+    if (x.adx != null) t += x.adx > 25 ? ' La tendencia es clara.' : x.adx < 20 ? ' La tendencia todavía es poco clara.' : '';
+    R.push(['¿Va muy deprisa?', t]);
+  }
+  var ojo = [];
+  if (x.debt_to_equity >= 200 && x.sector !== 'Financial Services') ojo.push('debe ' + n(x.debt_to_equity / 100) + ' veces su patrimonio');
+  if (x.revenue_growth < 0) ojo.push('sus ventas bajan un ' + pc(x.revenue_growth));
+  if (x.target_upside < 0) ojo.push('ya cuesta más que el precio medio que le ponen los analistas');
+  if (ojo.length) R.push(['¿Algo que vigilar?', 'Sí: ' + ojo.join('; ') + '.']);
+
+  R.push(['¿Qué quiere decir la nota?', Math.round(x.score) + ' de 100. Es la media de dos notas: cómo se mueve el precio (' + Math.round(x.tech_score) + ') y cómo van sus cuentas (' +
+    (x.fund_score == null ? 'faltan datos y cuenta como 50' : Math.round(x.fund_score)) + '). La parte del precio se probó con 10 años de historia y no demostró servir para elegir acciones; la de las cuentas no se ha podido probar.']);
+  R.push(['¿Y la etiqueta «' + x.label + '»?', labelInfo(x.label)[2]]);
+  return R;
 }
 
-function card(x) {
+// ===================== TARJETA =====================
+function estrella(t) {
+  var si = !!FAV[t];
+  return '<button class="star' + (si ? ' on' : '') + '" data-do="fav" data-v="' + esc(t) + '" aria-pressed="' + si + '" aria-label="' + (si ? 'Quitar ' : 'Poner ') + esc(t) + (si ? ' de favoritas' : ' en favoritas') + '">' + (si ? '★' : '☆') + '</button>';
+}
+function card(x, extra) {
   var pe = x.loss_making ? 'Pérdidas' : n(x.pe_trailing) + (x.pe_suspect ? ' <span class="warn" title="No cuadra con los estados financieros (' + n(x.pe_check) + ')">⚠</span>' : '');
   var epsTxt = p(x.eps_growth) + (x.eps_atypical ? ' <span class="warn" title="Dato original ' + p(x.eps_growth_raw) + ': probable efecto base">⚠</span>' : '');
   var peSec = (x.pe_trailing && x.pe_sector_median) ? n(x.pe_sector_median) : '—';
   var pos = (x.signals_pos || []).map(function (s) { return '<li class="pos">' + esc(s) + '</li>'; }).join('');
   var neg = (x.signals_neg || []).map(function (s) { return '<li class="neg">' + esc(s) + '</li>'; }).join('');
   var fund = x.fund_score == null ? 0 : x.fund_score;
-  return '<article class="card">' +
-    '<div class="top"><div class="rank num">#' + x.rank + '</div>' +
-    '<div class="who"><div class="tk">' + esc(x.ticker) + '<span class="mk">' + esc(x.market_name) + ' · ' + esc(x.sector) + '</span></div>' +
-    '<div class="nm">' + esc(x.name) + ' · <span class="num">' + n(x.price) + ' ' + esc(x.currency || '') + '</span></div>' +
-    '<span class="pill ' + labelClass(x.label) + '">' + esc(x.label) + '</span></div>' +
-    '<div class="score num" style="border-color:' + scoreColor(x.score) + ';color:' + scoreColor(x.score) + '" title="Puntuación 0–100">' + Math.round(x.score) + '</div></div>' +
+  return '<article class="card" data-card="' + esc(x.ticker) + '">' +
+    '<div class="top"><div class="who"><div class="tk">' + esc(x.ticker) + ' <span class="mk">nº ' + x.rank + '</span></div>' +
+    '<div class="nm">' + esc(x.name) + '</div><div class="nm">' + esc(x.market_name) + ' · ' + esc(sector(x.sector)) + '</div>' +
+    '<span class="pill ' + labelInfo(x.label)[1] + '">' + esc(x.label) + '</span></div>' +
+    '<div class="score num" style="border-color:' + scoreColor(x.score) + ';color:' + scoreColor(x.score) + '" title="Puntuación 0–100">' + Math.round(x.score) + '</div>' + estrella(x.ticker) + '</div>' +
+    (extra || '') +
+    '<div class="px num"><b>' + esc(precio(x.price, x.currency)) + '</b> <span>cierre del ' + dia(x.last_date) + '</span></div>' + grafica(x) +
     '<p class="sum">' + esc(x.summary) + '</p>' +
     '<div class="grid num">' +
       '<div class="kv"><span>PER</span><b>' + pe + '</b></div>' +
@@ -230,47 +487,393 @@ function card(x) {
     '</div>' +
     '<div class="bars num"><span>Técnico</span><div class="bar"><i style="width:' + x.tech_score + '%;background:var(--blue)"></i></div><span>' + Math.round(x.tech_score) + '</span>' +
     '<span>Fundamental</span><div class="bar"><i style="width:' + fund + '%;background:var(--violet)"></i></div><span>' + (x.fund_score == null ? 's/d' : Math.round(x.fund_score)) + '</span></div>' +
+    '<details class="facil"><summary>Explícamelo fácil</summary><dl>' + facil(x).map(function (f) { return '<dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '</dd>'; }).join('') +
+    '</dl><p class="fin">Explica los números. No es un consejo para comprar ni para vender.</p></details>' +
     '<details><summary>Señales y detalle</summary><ul class="sig">' + pos + neg + '</ul>' +
     '<ul class="sig num" style="color:var(--muted)">' +
       '<li>Respaldo de la subida por BPA: ' + share(x.backing) + ' · expansión del PER: ' + p(x.pe_expansion) + '</li>' +
       '<li>Distancia a máximos 52 sem.: ' + p(x.dist_52w_high) + ' · ADX ' + n(x.adx) + ' · volumen ' + n(x.rvol) + 'x</li>' +
       '<li>Vs. su índice: 3 m ' + p(x.rs_3m) + ' · 6 m ' + p(x.rs_6m) + '</li>' +
       '<li>ROE ' + p(x.roe) + ' · ingresos ' + p(x.revenue_growth) + ' · objetivo analistas ' + p(x.target_upside) + '</li>' +
-      '<li>Último cierre: ' + day(x.last_date) + '</li>' +
     '</ul></details></article>';
 }
 
+// ===================== RADAR =====================
+function coincide(x, q) {
+  var texto = norm(x.ticker + ' ' + x.name + ' ' + x.market_name + ' ' + sector(x.sector));
+  return norm(q).split(/\s+/).every(function (w) { return texto.indexOf(w) >= 0; });
+}
+function filtered() {
+  var Q = state.q.toUpperCase();
+  return state.report.ranking.filter(function (x) {
+    return (state.label === 'all' || x.label === state.label) && (state.market === 'all' || x.market === state.market) &&
+      (state.sector === 'all' || x.sector === state.sector) && (!state.q || coincide(x, state.q));
+  }).sort(function (a, b) { return (b.ticker === Q) - (a.ticker === Q) || a.rank - b.rank; });   // si son unas siglas, esa primero
+}
+function otras(q) {   // acciones que el radar mira pero hoy no están en la lista
+  var Q = q.toUpperCase();
+  if (state.report !== state.hoy || !q) return [];
+  return Object.keys(state.precios).filter(function (t) {
+    return !state.por[t] && (t === Q || (q.length > 1 && state.nom[t] && coincide({ ticker: t, name: state.nom[t][0], market_name: '', sector: ' ' }, q)));
+  }).slice(0, 5);
+}
+function opciones(el, primero, filas, campo, nombre, actual) {
+  var m = {};
+  filas.forEach(function (x) { m[x[campo]] = (m[x[campo]] || 0) + 1; });
+  if (actual !== 'all' && !m[actual]) m[actual] = 0;   // otro día puede no tener ninguna
+  var o = Object.keys(m).map(function (k) { return [k, nombre(k)]; }).sort(function (a, b) { return a[1].localeCompare(b[1], 'es'); });
+  el.innerHTML = '<option value="all">' + primero + '</option>' + o.map(function (k) { return '<option value="' + esc(k[0]) + '">' + esc(k[1]) + ' (' + m[k[0]] + ')</option>'; }).join('');
+  el.value = actual;
+}
 function render() {
   var r = state.report;
-  document.getElementById('meta').textContent = 'Cierre del ' + day(r.data_date) + ' · generado ' + new Date(r.generated_at).toLocaleString('es-ES', { dateStyle: 'short', timeStyle: 'short' });
-  document.getElementById('stats').innerHTML =
-    '<div class="stat num"><b>' + r.universe_size + '</b><span>universo</span></div>' +
+  state.filas = porTicker(r.ranking);
+  $('meta').textContent = 'Cierre del ' + day(r.data_date) + ' · generado ' + new Date(r.generated_at).toLocaleString('es-ES', { dateStyle: 'short', timeStyle: 'short' });
+  $('stats').innerHTML =
+    '<div class="stat num"><b>' + r.universe_size + '</b><span>acciones miradas</span></div>' +
     '<div class="stat num"><b>' + r.analysed + '</b><span>con datos</span></div>' +
     '<div class="stat num"><b>' + r.in_uptrend + '</b><span>en tendencia</span></div>' +
     '<div class="stat num"><b>' + ((r.by_label || {})['Subida sostenible'] || 0) + '</b><span>sostenibles</span></div>';
-  var labelItems = [['all', 'Todas']].concat(LABELS.map(function (l) { return [l[0], l[0] + ' (' + ((r.by_label || {})[l[0]] || 0) + ')']; }));
-  chips(document.getElementById('labels'), labelItems, state.label, function (v) { state.label = v; state.shown = 20; render(); });
-  var present = {};
-  r.ranking.forEach(function (x) { present[x.market] = x.market_name; });
-  var mk = [['all', 'Todos los mercados']].concat(Object.keys(present).sort().map(function (k) { return [k, present[k]]; }));
-  chips(document.getElementById('markets'), mk, state.market, function (v) { state.market = v; state.shown = 20; render(); });
-
-  var rows = filtered();
-  var list = document.getElementById('list');
-  list.innerHTML = rows.length ? rows.slice(0, state.shown).map(card).join('') : '<div class="empty">No hay acciones con este filtro.</div>';
-  var more = document.getElementById('more');
+  function con(l) { return r.ranking.filter(function (x) { return x.label === l; }).length; }
+  var labelItems = [['all', 'Todas']].concat(LABELS.map(function (l) { return [l[0], l[0] + ' (' + con(l[0]) + ')']; }));
+  chips($('labels'), labelItems, state.label, function (v) { state.label = v; state.shown = 20; render(); });
+  opciones($('market'), 'Todos los mercados', r.ranking, 'market', function (k) { return (r.markets || {})[k] || k; }, state.market);
+  opciones($('sector'), 'Todos los sectores', r.ranking, 'sector', sector, state.sector);
+  renderList();
+  renderCambios();
+}
+function renderList() {
+  var rows = filtered(), todas = state.report.ranking.length, filtro = rows.length !== todas, mas = otras(state.q);
+  $('count').innerHTML = !filtro ? '' : (rows.length === 1 ? 'Se ve 1' : 'Se ven ' + rows.length) + ' de ' + todas + '. <button class="link" data-do="limpiar">Quitar filtros</button>';
+  $('list').innerHTML = rows.slice(0, state.shown).map(function (x) { return card(x); }).join('') + mas.map(fuera).join('') +
+    (rows.length || mas.length ? '' : '<div class="empty">' + (state.q ? 'Nada con «' + esc(state.q) + '»' + (state.label + state.market + state.sector !== 'allallall' ? ' y estos filtros' : '') + '. ' : 'No hay acciones con este filtro. ') + 'Aquí solo salen las que están en tendencia alcista.</div>');
+  var more = $('more');
   more.hidden = rows.length <= state.shown;
   more.textContent = 'Ver ' + Math.min(20, rows.length - state.shown) + ' más (' + rows.length + ' en total)';
 }
 
-function pickDay(file) {
-  load(file).then(function (rep) { state.report = rep; state.shown = 20; render(); })
-    .catch(function () { document.getElementById('list').innerHTML = '<div class="empty">No se pudo cargar ese día.</div>'; });
+// ===================== QUÉ HA CAMBIADO =====================
+// Compara las 30 primeras con las del informe anterior (de los días pasados solo se guardan 30).
+function variacion(a, x) {
+  if (!a.price || !x.price || a.last_date === x.last_date) return null;
+  var c = x.price / a.price, d = (1 + x.dist_52w_high) / (1 + a.dist_52w_high);
+  if ((c < 0.75 || c > 1.8) && Math.abs(Math.log(c / d)) > 0.2) return null;   // un split, no una subida o bajada
+  return c - 1;
+}
+function cambios(rep, prev) {
+  var top = rep.ranking.slice(0, 30), hoy = porTicker(rep.ranking), T = porTicker(top), A = porTicker(prev.ranking);
+  var r = { entran: top.filter(function (x) { return !A[x.ticker]; }), salen: [], etiquetas: [], mueven: [] };
+  prev.ranking.forEach(function (a) {
+    var x = hoy[a.ticker];
+    if (!T[a.ticker]) r.salen.push([a, x || null]);
+    if (!x) return;
+    if (x.label !== a.label) r.etiquetas.push([x, a.label]);
+    var c = variacion(a, x);
+    if (c != null) r.mueven.push([x, c]);
+  });
+  r.mueven.sort(function (a, b) { return b[1] - a[1]; });
+  return r;
+}
+function renderCambios() {
+  var el = $('cambios'), r = state.report, prev = state.prev;
+  el.hidden = !prev || !(prev.cutoff < r.cutoff);
+  if (el.hidden) return;
+  var c = cambios(r, prev), entero = r.ranking.length === r.in_uptrend;
+  function quien(x) { return (FAV[x.ticker] ? '★ ' : '') + esc(corto(x.name)); }
+  function ver(x, nota) { return '<button class="tkb" data-do="ver" data-v="' + esc(x.ticker) + '">' + quien(x) + (nota ? ' <small class="num">' + nota + '</small>' : '') + '</button>'; }
+  function lista(xs) { return xs.length ? '<p class="nombres">' + xs + '</p>' : ''; }
+  function nombres(xs) { return xs.slice(0, 3).map(quien).join(', ') + (xs.length > 3 ? ' y ' + (xs.length - 3) + ' más' : ''); }
+  var nada = !c.entran.length && !c.salen.length && !c.etiquetas.length;
+  var suben = c.mueven.filter(function (m) { return m[1] > 0; }).slice(0, 3), bajan = c.mueven.filter(function (m) { return m[1] < 0; }).slice(-3).reverse();
+  $('cambios-t').innerHTML = '<b>Qué ha cambiado desde el ' + dia(prev.cutoff) + '</b>' +
+    (nada ? '<span>Las 30 primeras son las mismas, con las mismas etiquetas.</span>'
+      : '<span>Entre las 30 primeras: ' + c.entran.length + (c.entran.length === 1 ? ' entra' : ' entran') + ', ' + c.salen.length + (c.salen.length === 1 ? ' sale' : ' salen') + ' y ' + c.etiquetas.length + (c.etiquetas.length === 1 ? ' cambia' : ' cambian') + ' de etiqueta.</span>' +
+        lista(c.entran.length ? 'Entran ' + nombres(c.entran) + '.' : ''));
+  $('cambios-c').innerHTML =
+    (c.entran.length ? '<h4>Entran</h4><div class="tks">' + c.entran.map(function (x) { return ver(x, 'nº ' + x.rank); }).join('') + '</div>' : '') +
+    (c.salen.length ? '<h4>Salen</h4><div class="tks">' + c.salen.map(function (s) {
+      return s[1] ? ver(s[1], 'ahora nº ' + s[1].rank) : '<span class="tkb off">' + quien(s[0]) + ' <small>' + (entero ? 'ya no está en tendencia' : 'fuera de las 30') + '</small></span>'; }).join('') + '</div>' : '') +
+    (c.etiquetas.length ? '<h4>Cambian de etiqueta</h4><ul>' + c.etiquetas.map(function (e) { return '<li><b>' + quien(e[0]) + '</b>: de «' + esc(e[1]) + '» a «' + esc(e[0].label) + '»</li>'; }).join('') + '</ul>' : '') +
+    (suben.length || bajan.length ? '<h4>Precio: las que más se han movido de aquellas 30</h4><ul class="num">' + suben.concat(bajan).map(function (m) { return '<li><b>' + quien(m[0]) + '</b> <span class="' + sp(m[1]) + '">' + p1(m[1]) + '</span></li>'; }).join('') + '</ul>' : '') +
+    (nada && !suben.length && !bajan.length ? '<p>Sin novedades.</p>' : '');
+}
+function cargaAnterior() {
+  var r = state.report, f = state.fechas.filter(function (d) { return d < r.cutoff; })[0];
+  state.prev = null; renderCambios();
+  if (!f) return;
+  load('history/' + f + '.json').then(function (rep) { if (state.report === r) { state.prev = rep; renderCambios(); } }).catch(function () {});
 }
 
-document.getElementById('more').onclick = function () { state.shown += 20; render(); };
-document.getElementById('day').onchange = function (e) { pickDay(e.target.value); };
+function pickDay(file) {
+  var listo = file === 'latest.json' ? Promise.resolve(state.hoy) : load(file);
+  listo.then(function (rep) { state.report = rep; state.shown = 20; render(); cargaAnterior(); })
+    .catch(function () { $('list').innerHTML = '<div class="empty">No se pudo cargar ese día.</div>'; $('more').hidden = true; });
+}
 
+// ===================== PRECIOS Y MONEDAS =====================
+// Último cierre de una acción: del informe si sale en él; si no, de precios.json (todas las que mira el radar).
+function cierre(t) {
+  var x = state.por[t], q = state.precios[t];
+  if (x) return { p: x.price, c: x.currency || moneda(t), d: x.last_date };
+  return q ? { p: q[0], c: moneda(t), d: q[1] } : null;
+}
+function moneda(t) {
+  var i = t.lastIndexOf('.');
+  return (state.nom[t] || [])[1] || (i < 0 ? 'USD' : MONEDAS[t.slice(i + 1)] || '');
+}
+function nombre(t) { return (state.por[t] || {}).name || (state.nom[t] || [])[0] || (FAV[t] || {}).n || ''; }
+function cambio(de, a) {   // cuánto vale 1 «de» en «a»; null si no se sabe
+  if (de === a) return 1;
+  var T = Object.assign({}, state.cambio, { EUR: 1 });
+  return T[de] && T[a] ? T[a] / T[de] : null;
+}
+function leePrecios(d) {
+  state.precios = Object.create(null); state.cambio = d.cambio || {}; state.nom = Object.assign(Object.create(null), d.acciones);
+  for (var f in d.precios) for (var t in d.precios[f]) state.precios[t] = [d.precios[f][t], f];
+}
+
+// ===================== FAVORITAS =====================
+function foto(t) {
+  var x = state.por[t], c = cierre(t);
+  return x ? { c: state.hoy.cutoff, r: x.rank, l: x.label, s: x.score, p: x.price } : { c: state.hoy.cutoff, p: c ? c.p : null };
+}
+function fotosFav() {   // cómo está cada favorita en este informe, y cómo estaba en el último que viste
+  var toca = false;
+  Object.keys(FAV).forEach(function (t) {
+    var f = FAV[t], nueva = foto(t);
+    if (f.u && f.u.c > nueva.c) return;
+    if (f.u && f.u.c < nueva.c) f.a = f.u;
+    f.u = nueva; toca = true;
+    if (nueva.r) f.v = nueva;   // la última vez que salió en el radar
+  });
+  if (toca) guardar('bolsa_fav', FAV);
+}
+function contadores() {
+  $('nfav').textContent = Object.keys(FAV).length || '';
+  $('ncom').textContent = COM.length || '';
+}
+function novedad(f) {   // qué ha cambiado en una favorita desde la última vez que la viste
+  var a = f.a, u = f.u;
+  if (!a || !u || a.c === u.c) return '';
+  var L = [];
+  if (a.r && !u.r) L.push('ha salido del radar (era nº ' + a.r + ')');
+  else if (!a.r && u.r) L.push('ha vuelto al radar, nº ' + u.r);
+  else if (a.r && u.r && a.r !== u.r) L.push('pasa del nº ' + a.r + ' al ' + u.r);
+  if (a.l && u.l && a.l !== u.l) L.push('de «' + a.l + '» a «' + u.l + '»');
+  return L.length ? 'Desde el ' + dia(a.c) + ': ' + esc(L.join('; ')) + '.' : '';
+}
+function precioEn(x, fecha) {   // precio de aquella semana, ya ajustado a splits y dividendos; null si no se sabe
+  if (!x || !x.spark) return null;
+  var w = Math.round((new Date(x.last_date) - new Date(fecha)) / 6048e5), i = x.spark.length - 1 - w;
+  return i >= 0 && w >= 0 ? x.price * x.spark[i] / 1000 : null;
+}
+function desde(f, t) {
+  var c = cierre(t);
+  if (!f || !c || !f.p || f.d >= c.d) return '';
+  var de = f.p, aj = precioEn(state.por[t], f.d), k = c.p / de;
+  if (aj && Math.abs(Math.log(aj / de)) > 0.35) k = c.p / aj;   // hubo un split
+  else if (!aj && (k < 0.55 || k > 1.9)) return 'Desde que la marcaste (' + dia(f.d) + ') el precio ha cambiado muchísimo: puede haber habido un split.';
+  return 'Desde que la marcaste (' + dia(f.d) + '): <b class="num ' + sp(k - 1) + '">' + p1(k - 1) + '</b>';
+}
+function notas(t) {
+  var L = [desde(FAV[t], t), state.por[t] && FAV[t] ? novedad(FAV[t]) : ''].filter(Boolean);
+  return L.length ? '<p class="nov">' + L.join('<br>') + '</p>' : '';
+}
+function fuera(t) {   // tarjeta de una acción que hoy no está en la lista
+  var c = cierre(t), v = (FAV[t] || {}).v;
+  var motivo = (state.hoy.failed || []).indexOf(t) >= 0 ? 'hoy faltan sus datos' : c || !Object.keys(state.precios).length ? 'no cumple la tendencia alcista' : 'el radar ya no la mira';
+  return '<article class="card" data-card="' + esc(t) + '"><div class="top"><div class="who"><div class="tk">' + esc(t) + '</div><div class="nm">' + esc(nombre(t)) + '</div></div>' + estrella(t) + '</div>' +
+    '<p class="sum"><b>Hoy no sale en el radar</b>: ' + motivo + '.' + (v ? ' El ' + dia(v.c) + ' era la nº ' + v.r + ', con nota ' + Math.round(v.s) + ' y la etiqueta «' + esc(v.l) + '».' : '') + '</p>' +
+    (c ? '<div class="px num"><b>' + esc(precio(c.p, c.c)) + '</b> <span>cierre del ' + dia(c.d) + '</span></div>' + notas(t) : '<p class="sum">Sin precio de hoy.</p>') + '</article>';
+}
+function renderFav() {
+  var ts = Object.keys(FAV), dentro = ts.filter(function (t) { return state.por[t]; }).sort(function (a, b) { return state.por[a].rank - state.por[b].rank; });
+  $('v-fav').innerHTML = !ts.length ? '<div class="empty">Aún no tienes favoritas.<br>Toca la ☆ de una acción del radar para seguirla aquí, también cuando salga de la lista.</div>' :
+    dentro.map(function (t) { return card(state.por[t], notas(t)); }).join('') +
+    ts.filter(function (t) { return !state.por[t]; }).sort().map(fuera).join('') + '<p class="nota">Tus favoritas se guardan solo en este móvil.</p>';
+}
+
+// ===================== MIS COMPRAS =====================
+var F = null;   // la compra que se está escribiendo
+function numero(s, entero) {   // «1.234,5», «1234.5» o «12,5»; null si está vacío, NaN si no se entiende
+  s = String(s == null ? '' : s).replace(/\s/g, '');
+  if (!s) return null;
+  if (entero && /^[1-9]\d{0,2}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, '');   // «1.000» acciones son mil
+  var c = s.lastIndexOf(','), d = s.lastIndexOf('.'), veces = function (k) { return s.split(k).length - 1; };
+  if (c >= 0 && d >= 0) s = c > d ? s.replace(/\./g, '').replace(',', '.') : s.replace(/,/g, '');
+  else if (veces(',') > 1 || veces('.') > 1) s = s.replace(/[.,]/g, '');
+  else s = s.replace(',', '.');
+  return /^(\d+\.?\d*|\.\d+)$/.test(s) ? parseFloat(s) : NaN;
+}
+function valora(b) {
+  var r = { coste: b.q * b.p + (b.f || 0) }, q = cierre(b.t);
+  if (!q) return r;
+  r.precio = q.c === 'GBp' ? q.p / 100 : q.p; r.cur = q.c === 'GBp' ? 'GBP' : q.c; r.dia = q.d;
+  var k = cambio(r.cur, b.c);
+  if (k == null) return r;
+  r.valor = b.q * r.precio * k; r.gana = r.valor - r.coste; r.pct = r.gana / r.coste; r.otra = r.cur !== b.c;
+  return r;
+}
+function dudosa(b) {   // el precio apuntado no se parece al de aquella semana (o al de hoy, si no hay gráfica)
+  if (!(b.p > 0) || !b.t) return '';
+  var x = state.por[b.t], q = cierre(b.t), ref = b.d ? precioEn(x, b.d) : null, m = 1.7;
+  if (!q) return '';
+  var texto = 'Aquella semana cotizaba a unos ';
+  if (ref == null) { ref = q.p; m = 5; texto = 'Su último cierre es de '; }
+  var cur = q.c === 'GBp' ? 'GBP' : q.c, k = cambio(cur, b.c);
+  if (q.c === 'GBp') ref /= 100;
+  if (k == null) return '';
+  var v = ref * k;
+  return b.p > v * m || b.p < v / m ? texto + dinero(v, b.c) + '. Mira si es una errata, otra moneda, peniques o un split.' : '';
+}
+function sugiere(q) {
+  q = q.trim();
+  if (!q) return [];
+  var Q = q.toUpperCase(), r = cierre(Q) ? [Q] : [];
+  function pon(t) { if (r.indexOf(t) < 0) r.push(t); }
+  Object.keys(state.por).concat(Object.keys(state.nom).sort()).forEach(function (t) {
+    if (q.length > 1 && cierre(t) && coincide({ ticker: t, name: nombre(t), market_name: '', sector: ' ' }, q)) pon(t);
+  });
+  Object.keys(state.precios).sort().forEach(function (t) { if (t.indexOf(Q) === 0) pon(t); });
+  return r.slice(0, 6);
+}
+function monedas(actual) {
+  var m = ['EUR', 'USD', 'GBP', 'CHF', 'JPY', 'HKD', 'SEK', 'DKK', 'NOK', 'CAD', 'AUD', 'INR', 'KRW', 'TWD', 'BRL'];
+  if (actual && m.indexOf(actual) < 0) m.push(actual);
+  return m.map(function (c) { return '<option' + (c === actual ? ' selected' : '') + '>' + esc(c) + '</option>'; }).join('');
+}
+function cuantas(q) { return num(q, 4).replace(/,?0+$/, ''); }
+function hoyIso() { var d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); }
+function formulario() {
+  var v = function (k) { return k == null ? '' : String(k).replace('.', ','); };
+  return '<form class="card" id="form" autocomplete="off" novalidate><h2>' + (F.id ? 'Cambiar la compra' : 'Apuntar una compra') + '</h2>' +
+    '<label for="f-t">Acción (nombre o siglas)</label><input id="f-t" type="text" value="' + esc(F.n ? F.t + ' · ' + F.n : F.t || '') + '" autocapitalize="off" spellcheck="false"><div class="tks" id="f-s"></div>' +
+    '<div class="dos"><div><label for="f-d">Fecha</label><input id="f-d" type="date" max="' + hoyIso() + '" value="' + esc(F.d || hoyIso()) + '"></div>' +
+    '<div><label for="f-q">Cuántas</label><input id="f-q" type="text" inputmode="decimal" value="' + v(F.q) + '"></div>' +
+    '<div><label for="f-p">Precio de cada una</label><input id="f-p" type="text" inputmode="decimal" value="' + v(F.p) + '"></div>' +
+    '<div><label for="f-c">Moneda</label><select id="f-c">' + monedas(F.c || 'EUR') + '</select></div>' +
+    '<div><label for="f-f">Comisión (si hubo)</label><input id="f-f" type="text" inputmode="decimal" value="' + v(F.f || null) + '"></div></div>' +
+    '<p class="nota" id="f-x"></p><p class="err" id="f-e" role="alert"></p>' +
+    '<div class="bts"><button type="submit" class="more main">Guardar</button><button type="button" class="more" data-do="cancelar">Cancelar</button></div></form>';
+}
+function leeForm() {
+  var t = $('f-t').value.trim();
+  if (F.elegida !== t) {   // escrito a mano: vale si son las siglas exactas; si no, se guarda como nombre suelto
+    var T = t.toUpperCase();
+    if (cierre(T)) { F.t = T; F.n = nombre(T); } else { F.t = t; F.n = ''; }
+  }
+  return { id: F.id, t: F.t || '', n: F.n || '', d: $('f-d').value, q: numero($('f-q').value, true), p: numero($('f-p').value), c: $('f-c').value, f: numero($('f-f').value) || 0 };
+}
+function previa() {
+  var b = leeForm(), ok = b.q > 0 && b.p > 0;
+  var sola = b.t.length > 2 && !cierre(b.t) && !$('f-s').children.length;
+  $('f-x').innerHTML = (sola ? 'No la encuentro entre las que mira el radar. Prueba con sus siglas, como SAN.MC, o guárdala así, sin precio de hoy. ' : '') + (ok ? 'Total: ' + cuantas(b.q) + ' × ' + esc(dinero(b.p, b.c)) + (b.f ? ' + ' + esc(dinero(b.f, b.c)) : '') + ' = <b>' + esc(dinero(b.q * b.p + b.f, b.c)) + '</b>. ' : 'Pon el precio y la moneda tal como los viste en tu banco o tu bróker. ') +
+    (ok && dudosa(b) ? '<span class="warn">⚠ ' + esc(dudosa(b)) + '</span>' : '');
+}
+function elige(t) {
+  F.t = t; F.n = nombre(t);
+  $('f-t').value = F.elegida = F.n ? t + ' · ' + F.n : t;
+  $('f-s').innerHTML = '';
+  ponMoneda(t);
+  previa();
+}
+function ponMoneda(t) {   // la suya, salvo que ya hayas elegido otra
+  var q = cierre(t);
+  if (q && q.c && !F.id && !F.mia) $('f-c').value = q.c === 'GBp' ? 'GBP' : q.c;
+}
+function guardaCompra() {
+  var b = leeForm(), falta = !b.t ? 'Escribe la acción.' : !b.d ? 'Pon la fecha.' : b.d > hoyIso() ? 'Esa fecha aún no ha llegado.' : !(b.q > 0) ? 'Revisa cuántas compraste.' : !(b.p > 0) ? 'Revisa el precio.' : isNaN(numero($('f-f').value)) ? 'Revisa la comisión.' : '';
+  if (!falta && !cierre(b.t) && $('f-s').children.length && F.vista !== b.t) { F.vista = b.t; falta = '¿Es alguna de las de arriba? Tócala. Si no, pulsa Guardar otra vez.'; }
+  $('f-e').textContent = falta;
+  if (falta) return;
+  var antes = COM.slice();
+  if (b.id) COM = COM.map(function (k) { return k.id === b.id ? b : k; }); else { b.id = Date.now(); COM = COM.concat([b]); }
+  if (!guardar('bolsa_compras', COM)) { COM = antes; return; }
+  F = null; contadores(); renderCompras(); window.scrollTo(0, 0);
+}
+function renderCompras() {
+  var el = $('v-compras');
+  if (F) { if (!$('form')) { el.innerHTML = formulario(); F.elegida = $('f-t').value; previa(); } return; }
+  var tot = {}, filas = COM.slice().sort(function (a, b) { return (a.n || a.t).localeCompare(b.n || b.t, 'es') || (a.d < b.d ? -1 : 1); }).map(function (b) {
+    var v = valora(b), T = tot[b.c] = tot[b.c] || { coste: 0, valor: 0, sin: 0 }, x = state.por[b.t];
+    if (v.valor == null) T.sin++; else { T.coste += v.coste; T.valor += v.valor; }
+    return '<article class="card" data-compra="' + b.id + '"><div class="top"><div class="who"><div class="tk">' + esc(b.n ? corto(b.n) : b.t) + (b.n ? ' <span class="mk">' + esc(b.t) + '</span>' : '') + '</div>' +
+      '<div class="nm num">' + cuantas(b.q) + ' a ' + esc(dinero(b.p, b.c)) + ' · ' + dia(b.d) + (b.f ? ' · comisión ' + esc(dinero(b.f, b.c)) : '') + '</div></div>' +
+      (v.valor == null ? '' : '<div class="gan num ' + sp(v.gana) + '"><b>' + p1(v.pct) + '</b><span>' + esc(dinero(v.gana, b.c, true)) + '</span></div>') + '</div>' +
+      '<p class="sum num">' + (v.valor != null ? 'Vale <b>' + esc(dinero(v.valor, b.c)) + '</b>. Cierre del ' + dia(v.dia) + ': ' + esc(dinero(v.precio, v.cur)) + (v.otra ? ', al último cambio.' : '.')
+        : v.precio != null ? 'Cotiza a ' + esc(dinero(v.precio, v.cur)) + ' (' + dia(v.dia) + '). Falta el cambio de ' + esc(v.cur) + ' a ' + esc(b.c) + ' para saber cuánto vale lo tuyo.'
+        : 'Sin precio de hoy: el radar no mira esta acción' + (Object.keys(state.precios).length ? '' : ' o aún no ha guardado los precios de todas') + '.') + '</p>' +
+      (dudosa(b) ? '<p class="sum warn">⚠ ' + esc(dudosa(b)) + '</p>' : '') +
+      '<div class="bts links">' + (x ? '<button class="link" data-do="ver" data-v="' + esc(b.t) + '">Ver en el radar</button>' : '') + '<button class="link" data-do="cambia" data-v="' + b.id + '">Cambiar</button><button class="link" data-do="borra" data-v="' + b.id + '">Borrar</button></div></article>';
+  }).join('');
+  el.innerHTML = '<button class="more main" data-do="apunta">Apuntar una compra</button>' +
+    (!COM.length ? '<div class="empty">Apunta aquí lo que ya hayas comprado y verás cuánto vale con el último cierre.</div>' :
+      '<div class="card num">' + Object.keys(tot).sort().map(function (c) {
+        var T = tot[c], g = T.valor - T.coste;
+        return '<div class="tot"><div><span>Pagado</span><b>' + esc(dinero(T.coste, c)) + '</b></div><div><span>Vale ahora</span><b>' + esc(dinero(T.valor, c)) + '</b></div><div><span>Diferencia</span><b class="' + sp(g) + '">' + esc(dinero(g, c, true)) + (T.coste ? ' (' + p1(g / T.coste) + ')' : '') + '</b></div></div>' +
+          (T.sin ? '<p class="nota">Sin contar ' + T.sin + (T.sin === 1 ? ' compra' : ' compras') + ' en ' + esc(c) + ' que no se puede valorar hoy.</p>' : '');
+      }).join('') + '</div>' + filas) +
+    '<p class="nota">Se guarda solo en este móvil. No cuenta dividendos, impuestos ni ventas: si vendes, cambia la cantidad o borra la compra.</p>';
+}
+
+// ===================== BOTONES =====================
+var ACC = {
+  vista: function (v) {
+    state.vista = v;
+    ['radar', 'fav', 'compras'].forEach(function (k) { $('v-' + k).hidden = k !== v; });
+    document.querySelectorAll('#vistas button').forEach(function (b) { var si = b.getAttribute('data-v') === v; b.classList.toggle('on', si); b.setAttribute('aria-pressed', si); });
+    if (!state.hoy) return;
+    if (v === 'fav') renderFav(); else if (v === 'compras') renderCompras(); else { renderCambios(); if (BT.data) btRender(); ppRender(); }
+  },
+  fav: function (t, b) {
+    var c = cierre(t), antes = FAV[t], u = foto(t);
+    if (antes) delete FAV[t];
+    else FAV[t] = { d: c ? c.d : state.hoy.data_date, p: c ? c.p : null, n: nombre(t) || (state.filas[t] || {}).name || '', u: u, v: u.r ? u : null };
+    if (!guardar('bolsa_fav', FAV)) { if (antes) FAV[t] = antes; else delete FAV[t]; return; }
+    contadores();
+    document.querySelectorAll('.star[data-v="' + CSS.escape(t) + '"]').forEach(function (s) { s.outerHTML = estrella(t); });
+    if (antes) aviso((corto(antes.n) || t) + ' ya no está en favoritas.');
+    if (state.vista === 'fav') renderFav(); else renderCambios();
+  },
+  ver: function (t) {
+    if (!state.filas[t]) { state.report = state.hoy; $('day').value = 'latest.json'; cargaAnterior(); }
+    state.label = state.market = state.sector = 'all'; state.q = t; state.shown = 20; $('q').value = t;
+    ACC.vista('radar'); render();
+    $('q').scrollIntoView({ block: 'start' });
+  },
+  limpiar: function () { state.label = state.market = state.sector = 'all'; state.q = ''; state.shown = 20; $('q').value = ''; render(); },
+  apunta: function () { F = {}; $('v-compras').innerHTML = ''; renderCompras(); $('f-t').focus(); },
+  cambia: function (id) { F = Object.assign({}, COM.filter(function (b) { return b.id === +id; })[0]); $('v-compras').innerHTML = ''; renderCompras(); window.scrollTo(0, 0); },
+  cancelar: function () { F = null; renderCompras(); },
+  borra: function (id, b) {
+    if (!b.classList.contains('neg')) { b.classList.add('neg'); b.textContent = '¿Borrarla? Toca otra vez'; setTimeout(function () { if (b.isConnected) { b.classList.remove('neg'); b.textContent = 'Borrar'; } }, 4000); return; }
+    var antes = COM;
+    COM = COM.filter(function (k) { return k.id !== +id; });
+    if (!guardar('bolsa_compras', COM)) { COM = antes; return; }
+    contadores(); renderCompras();
+  },
+  elige: function (t) { elige(t); }
+};
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('[data-do]');
+  if (b) ACC[b.getAttribute('data-do')](b.getAttribute('data-v'), b);
+});
+document.addEventListener('submit', function (e) { e.preventDefault(); guardaCompra(); });
+$('v-compras').addEventListener('input', function (e) {
+  if (e.target.id === 'f-c') F.mia = true;
+  if (e.target.id === 'f-t') ponMoneda(e.target.value.trim().toUpperCase());
+  if (e.target.id === 'f-t') $('f-s').innerHTML = sugiere(e.target.value).map(function (t) { return '<button type="button" class="tkb" data-do="elige" data-v="' + esc(t) + '">' + esc(corto(nombre(t)) || t) + (nombre(t) ? ' <small>' + esc(t) + '</small>' : '') + '</button>'; }).join('');
+  previa();
+});
+var buscaT;
+$('q').oninput = function (e) { clearTimeout(buscaT); buscaT = setTimeout(function () { state.q = e.target.value.trim(); state.shown = 20; if (state.report) renderList(); }, 150); };
+$('q').onkeydown = function (e) { if (e.key === 'Enter') e.target.blur(); };   // esconde el teclado
+$('more').onclick = function () { state.shown += 20; renderList(); };
+$('day').onchange = function (e) { pickDay(e.target.value); };
+$('market').onchange = function (e) { state.market = e.target.value; state.shown = 20; render(); };
+$('sector').onchange = function (e) { state.sector = e.target.value; state.shown = 20; render(); };
+
+// ===================== CARGA =====================
 function bizDaysAfter(fromIso, to) {
   // Días laborables (L-V) posteriores a fromIso hasta `to` incluido.
   var d = new Date(fromIso + 'T12:00:00'), n = 0, end = new Date(to.getFullYear(), to.getMonth(), to.getDate(), 12);
@@ -279,27 +882,45 @@ function bizDaysAfter(fromIso, to) {
 }
 function checkStale(rep, now) {
   // Normal: el informe de hoy analiza el cierre del día laborable anterior (≤ 2 días
-  // laborables de diferencia incluso antes de la ejecución de la mañana). Más = retraso.
-  var el = document.getElementById('stale');
+  // laborables de diferencia incluso antes de que salga el de hoy). Más = retraso.
+  var el = $('stale'), sinRed = navigator.onLine === false;
   var gap = rep && rep.data_date ? bizDaysAfter(rep.data_date, now || new Date()) : 99;
-  el.hidden = gap <= 2;
-  if (!el.hidden) el.textContent = '⚠ Informe no actualizado: el último análisis usa el cierre del ' + day(rep.data_date) +
-    '. La ejecución automática de hoy aún no ha terminado o ha fallado.';
+  el.hidden = gap <= 2 && !sinRed;
+  if (!el.hidden) el.textContent = sinRed ? 'Sin conexión: ves el último informe guardado en este móvil, con el cierre del ' + day(rep.data_date) + '.'
+    : '⚠ Informe no actualizado: el último análisis usa el cierre del ' + day(rep.data_date) + '. La ejecución automática de hoy aún no ha terminado o ha fallado.';
   return gap;
 }
-load('latest.json').then(function (rep) {
-  state.report = rep;
-  render();
-  checkStale(rep);
-  return load('history/index.json').then(function (dates) {
-    var sel = document.getElementById('day');
-    sel.innerHTML = '<option value="latest.json">Hoy (' + esc(rep.cutoff) + ')</option>' +
-      dates.filter(function (d) { return d !== rep.cutoff; }).map(function (d) { return '<option value="history/' + esc(d) + '.json">' + esc(d) + ' (top 30)</option>'; }).join('');
-  }).catch(function () {});
-}).catch(function () {
-  document.getElementById('meta').textContent = '';
-  document.getElementById('list').innerHTML = '<div class="empty">Aún no hay informe. El radar se genera cada día laborable hacia las 8:00 (hora de Madrid).</div>';
+var cargado = 0;
+function cargaHoy() {
+  cargado = Date.now();
+  return Promise.all([load('latest.json'), load('precios.json').catch(function () { return null; })]).then(function (r) {
+    var nuevo = !state.hoy || state.hoy.generated_at !== r[0].generated_at, viendoHoy = state.report === state.hoy;
+    if (r[1]) leePrecios(r[1]);
+    if (nuevo) { state.hoy = r[0]; state.por = porTicker(r[0].ranking); }
+    checkStale(state.hoy);
+    if (!nuevo) return;
+    fotosFav(); contadores();
+    if (viendoHoy) { state.report = state.hoy; render(); }
+    if (state.vista !== 'radar') ACC.vista(state.vista);
+    return load('history/index.json').then(function (dates) {
+      var sel = $('day'), v = sel.value;
+      state.fechas = dates;
+      sel.innerHTML = '<option value="latest.json">Último (' + dia(state.hoy.cutoff) + ')</option>' +
+        dates.filter(function (d) { return d !== state.hoy.cutoff; }).map(function (d) { return '<option value="history/' + esc(d) + '.json">' + dia(d) + ' · 30 primeras</option>'; }).join('');
+      if (!viendoHoy) sel.value = v; else cargaAnterior();
+    }).catch(function () {});
+  });
+}
+cargaHoy().catch(function (e) {
+  console.error(e);
+  $('meta').textContent = '';
+  $('list').innerHTML = '<div class="empty">' + (navigator.onLine === false ? 'Sin conexión y sin ningún informe guardado en este móvil.' : 'Aún no hay informe. El radar se genera de madrugada, de lunes a viernes.') + '</div>';
 });
+// La app puede quedarse abierta días: al volver a ella busca si hay informe nuevo.
+function refresca(min) { if (Date.now() - cargado > min * 6e4) cargaHoy().catch(function () {}); }
+document.addEventListener('visibilitychange', function () { if (!document.hidden) refresca(15); });
+window.addEventListener('online', function () { refresca(0); });
+window.addEventListener('offline', function () { if (state.hoy) checkStale(state.hoy); });
 
 // ===================== BACKTEST =====================
 var BT = { data: null, layer: 'us_full' };
@@ -328,7 +949,7 @@ function btChart(L, id) {
   if (step) for (var tv = Math.ceil(Math.exp(lo) / step) * step; tv <= Math.exp(hi) + 1e-9; tv += step) ticks.push(Math.round(tv * 100) / 100);
   ticks.forEach(function (t) {
     g.push('<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + y(t) + '" y2="' + y(t) + '" stroke="var(--line)" stroke-width="1"/>');
-    g.push('<text x="' + (pl - 6) + '" y="' + (y(t) + 4) + '" text-anchor="end" font-size="11" fill="var(--muted)">' + fmtN.format(t) + ' €</text>');
+    g.push('<text x="' + (pl - 6) + '" y="' + (y(t) + 4) + '" text-anchor="end" font-size="12" fill="var(--muted)">' + fmtN.format(t) + ' €</text>');
   });
   var spanDays = (new Date(dates[n - 1]) - new Date(dates[0])) / 864e5, lastM = '';
   if (spanDays < 730) {
@@ -336,13 +957,13 @@ function btChart(L, id) {
     var every = spanDays < 200 ? 1 : 3;
     dates.forEach(function (d, i) {
       var ym = d.slice(0, 7), mo = +d.slice(5, 7) - 1;
-      if (ym !== lastM && i > 0 && mo % every === 0) g.push('<text x="' + x(i) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="11" fill="var(--muted)">' + MES[mo] + ' ' + d.slice(2, 4) + '</text>');
+      if (ym !== lastM && i > 0 && mo % every === 0) g.push('<text x="' + x(i) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="12" fill="var(--muted)">' + MES[mo] + ' ' + d.slice(2, 4) + '</text>');
       lastM = ym;
     });
   } else {
     var years = {};
     dates.forEach(function (d, i) { var yr = d.slice(0, 4); if (!years[yr] && d.slice(5, 7) === '01') { years[yr] = i; } });
-    Object.keys(years).forEach(function (yr) { if (+yr % 2 === 0) g.push('<text x="' + x(years[yr]) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="11" fill="var(--muted)">' + yr + '</text>'); });
+    Object.keys(years).forEach(function (yr) { if (+yr % 2 === 0) g.push('<text x="' + x(years[yr]) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="12" fill="var(--muted)">' + yr + '</text>'); });
   }
   var labels = [];
   S.forEach(function (s) {
@@ -355,13 +976,13 @@ function btChart(L, id) {
   var order = S.map(function (s) { return { s: s, y: y(L.curve[s.key][n - 1]) }; }).sort(function (a, b) { return a.y - b.y; });
   order.forEach(function (o, k) {
     var nm = W < 500 ? '' : o.s.name.split(' (')[0].replace('Universo a partes iguales', 'Universo') + ' ';
-    g.push('<text x="' + (W - pr + 6) + '" y="' + (labels[k].y + 4) + '" font-size="11" fill="var(--text)">' + esc(nm + labels[k].text) + '</text>');
+    g.push('<text x="' + (W - pr + 6) + '" y="' + (labels[k].y + 4) + '" font-size="12" fill="var(--text)">' + esc(nm + labels[k].text) + '</text>');
   });
   if (L.split) {
     var si = dates.findIndex(function (d) { return d >= L.split; });
     if (si > 0) {
       g.push('<line x1="' + x(si) + '" x2="' + x(si) + '" y1="' + pt + '" y2="' + (H - pb) + '" stroke="var(--muted)" stroke-dasharray="3 3" stroke-width="1"/>');
-      g.push('<text x="' + (x(si) + 4) + '" y="' + (pt + 10) + '" font-size="11" fill="var(--muted)">validación →</text>');
+      g.push('<text x="' + (x(si) + 4) + '" y="' + (pt + 10) + '" font-size="12" fill="var(--muted)">validación →</text>');
     }
   }
   g.push('<line id="' + id + '-x" y1="' + pt + '" y2="' + (H - pb) + '" stroke="var(--muted)" stroke-width="1" visibility="hidden"/>');
