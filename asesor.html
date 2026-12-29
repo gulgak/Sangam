@@ -81,6 +81,25 @@ const storage = {
 function getApiKey() { return localStorage.getItem('apikey') || localStorage.getItem('gemini_api_key') || ''; }
 function setApiKey(k) { localStorage.setItem('apikey', k); localStorage.setItem('gemini_api_key', k); }
 
+// ===== COPIA =====
+// Todo el armario y la foto de referencia en un archivo. Mira también las prendas que no llegaron a la lista por falta de sitio.
+function readCopy() {
+  const lee = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+  const lista = lee('wardrobe:index'), ids = (Array.isArray(lista) ? lista : []).map(String);
+  const sueltas = Object.keys(localStorage).filter(k => k.startsWith('wardrobe:item:')).map(k => k.slice(14)).filter(id => !ids.includes(id)).sort();
+  const prendas = [...new Set([...ids, ...sueltas])].map(id => lee(`wardrobe:item:${id}`)).filter(Boolean), perfil = lee('profile:reference');
+  const d = new Date(), dos = n => String(n).padStart(2, '0');
+  return { app: 'asesor', version: 1, fecha: `${d.getFullYear()}-${dos(d.getMonth() + 1)}-${dos(d.getDate())}`, prendas, perfil };
+}
+function saveCopy() {
+  const c = readCopy(), n = c.prendas.length, foto = !!(c.perfil && c.perfil.image);
+  if (!n && !foto) return T('No hay nada que copiar todavía.', 'There is nothing to copy yet.');
+  const url = URL.createObjectURL(new Blob([JSON.stringify(c)], { type: 'application/json' })), a = document.createElement('a');
+  a.href = url; a.download = `asesor-${c.fecha}.json`;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000);
+  return T(`Copia en tus descargas: ${n} ${n === 1 ? 'prenda' : 'prendas'}${foto ? ' y tu foto' : ''}.`, `Copy in your downloads: ${n} ${n === 1 ? 'item' : 'items'}${foto ? ' and your photo' : ''}.`);
+}
+
 // ===== IDIOMA =====
 const LANG = localStorage.getItem('suite_lang') || localStorage.getItem('asesor_lang') || 'es';
 function T(es, en) { return LANG === 'en' ? en : es; }
@@ -94,34 +113,34 @@ const EN_SUFFIX = LANG === 'en' ? `\n\nIMPORTANT: Write your ENTIRE response in 
 const EN_SUFFIX_SCAN = LANG === 'en' ? `\n\nIMPORTANT: Write your ENTIRE response in English, EXCEPT the first line, which must keep the exact format "VEREDICTO: SÍ" or "VEREDICTO: NO" or "VEREDICTO: DEPENDE".` : '';
 
 // ===== PROMPTS =====
-const PERSONAL_CONTEXT = `El usuario es un hombre jubilado de origen indio que vive en Tenerife, España. Prefiere consejos directos, prácticos y honestos sin rodeos. Usa Just For Men Control GX para encanecer su barba gradualmente.`;
+const CONTEXT = `Da consejos directos, prácticos y honestos, sin rodeos. No des por supuesto el sexo, la edad ni dónde vive la persona: fíjate en lo que se ve en las fotos y en lo que cuente.`;
 
-const FACE_PROMPT = `${PERSONAL_CONTEXT}
+const FACE_PROMPT = `${CONTEXT}
 
 Analiza la foto del rostro del usuario. Consejos PRÁCTICOS:
 1. **Forma del rostro y peinado**
 2. **Barba y bigote** — recorte, forma, longitud
-3. **Piel** — rutina para el sol de Tenerife
+3. **Piel** — rutina y protección del sol
 4. **Cejas y vello facial**
 5. **Gafas/montura** — qué estilo le favorece
 
 Directo y honesto. Encabezados numerados en negrita. Máximo 400 palabras.${EN_SUFFIX}`;
 
-const STYLE_PROMPT = `${PERSONAL_CONTEXT}
+const STYLE_PROMPT = `${CONTEXT}
 
 Analiza la foto del atuendo. Crítica HONESTA:
 1. **Lo que funciona** — breve
 2. **Lo que mejoraría**
 3. **Sustituciones concretas**
 4. **Accesorios**
-5. **Look alternativo completo** para Tenerife
+5. **Look alternativo completo**
 
 No digas que se ve genial si no es así. Máximo 400 palabras.${EN_SUFFIX}`;
 
 const CATEGORIZE_PROMPT = `Analiza esta foto de una prenda o accesorio. Devuelve SOLO JSON válido (sin markdown):
 {"categoria":"camisa|pantalon|chaqueta|jersey|polo|camiseta|zapatos|accesorio|otro","color":"breve","material":"aparente","nombre":"2-4 palabras","descripcion":"frase completa"}`;
 
-const SCAN_PROMPT = `${PERSONAL_CONTEXT}
+const SCAN_PROMPT = `${CONTEXT}
 
 DOS imágenes:
 - IMAGEN 1: referencia del usuario
@@ -166,9 +185,9 @@ function buildDailyPrompt({ weather, temp, occasion, notes, wardrobe }) {
   const wardrobeText = wardrobe && wardrobe.length > 0
     ? `\n\nUSAR SOLO ESTAS PRENDAS:\n${wardrobe.map((w, i) => `${i+1}. ${w.descripcion}`).join('\n')}\n\nCompón usando únicamente estas piezas.`
     : '';
-  return `${PERSONAL_CONTEXT}
+  return `${CONTEXT}
 
-Outfit HOY en Tenerife:
+Outfit para HOY:
 - Clima: ${weather}, ${temp}°C
 - Ocasión: ${occasion}
 ${notes ? `- Notas: ${notes}` : ''}${wardrobeText}
@@ -921,6 +940,7 @@ function App() {
   const [wardrobeItems, setWardrobeItems] = useState([]);
   const [profile, setProfile] = useState(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [copied, setCopied] = useState('');
 
   const loadAll = async () => {
     try {
@@ -956,7 +976,7 @@ function App() {
       <div className="max-w-2xl mx-auto px-5 py-6 pb-24">
         <header className="text-center mb-6 relative">
           <button onClick={switchLang} className="absolute left-0 top-0 px-2.5 py-1.5 rounded-full text-xs font-semibold" style={{background:'#fbf8f3', border:'1px solid #e8dcc8', color:'#7a5a4a'}}>{LANG === 'es' ? 'EN' : 'ES'}</button>
-          <button onClick={() => setSettingsOpen(true)} className="absolute right-0 top-0 p-2 rounded-full" style={{color:'#7a5a4a'}}><Icon n="settings" s={18}/></button>
+          <button onClick={() => { setCopied(''); setSettingsOpen(true); }} className="absolute right-0 top-0 p-2 rounded-full" style={{color:'#7a5a4a'}}><Icon n="settings" s={18}/></button>
           <div className="text-[10px] uppercase tracking-[0.3em] mb-1" style={{color:'#7a5a4a'}}>{T('· Estilo personal ·','· Personal style ·')}</div>
           <h1 className="font-display text-4xl leading-none tracking-tight" style={{color:'#3a2820'}}>El <em style={{color:'#a8421f'}}>Asesor</em></h1>
           <div className="mt-2 text-xs italic" style={{color:'#7a5a4a', fontFamily:'Fraunces, serif'}}>{T('analiza, prueba, viste','analyze, try on, dress')}</div>
@@ -989,6 +1009,8 @@ function App() {
                 <button onClick={() => setSettingsOpen(false)}><Icon n="x" s={18} style={{color:'#7a5a4a'}}/></button>
               </div>
               <button onClick={() => { if (confirm(T('¿Cambiar tu API key?','Change your API key?'))) { localStorage.removeItem('apikey'); localStorage.removeItem('gemini_api_key'); setHasKey(false); setSettingsOpen(false); }}} className="w-full py-3 rounded-xl font-medium flex items-center justify-center gap-2" style={{background:'#f5ede0', color:'#3a2820'}}><Icon n="key" s={16}/> {T('Cambiar API key','Change API key')}</button>
+              <button onClick={() => setCopied(saveCopy())} className="w-full py-3 rounded-xl font-medium flex items-center justify-center gap-2" style={{background:'#a8421f', color:'#fbf8f3'}}><Icon n="download" s={16}/> {T('Guardar una copia','Save a copy')}</button>
+              {copied && <p role="status" className="text-sm text-center" style={{color:'#3a2820'}}>{copied}</p>}
               <button onClick={() => { if (confirm(T('¿Borrar tu foto de referencia y tu armario? (No afecta a las otras apps)','Delete your reference photo and closet? (Other apps are not affected)'))) { Object.keys(localStorage).forEach(k => { if (k.startsWith('wardrobe:') || k === 'profile:reference') localStorage.removeItem(k); }); location.reload(); }}} className="w-full py-3 rounded-xl font-medium flex items-center justify-center gap-2" style={{background:'#fae8e0', color:'#a8421f'}}><Icon n="trash" s={16}/> {T('Borrar datos del Asesor','Delete Advisor data')}</button>
               <p className="text-xs text-center" style={{color:'#7a5a4a'}}>{T('Todos los datos se guardan solo en tu móvil','All data is stored only on your phone')}</p>
             </div>
